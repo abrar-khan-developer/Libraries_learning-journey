@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="stylesheet" href="index.css" />
+
+    <title>Easypaisa Form</title>
+  </head>
+  <body>
+    <main class="card">
+      <header class="brand">
+        <div class="logo" aria-hidden="true">₨</div>
+        <h1>Rs. 1 Payment Form</h1>
+        <p class="muted">
+          Demo form — review the payment purpose before continuing.
+        </p>
+      </header>
+
+      <form id="paymentForm">
+        <label for="fullName">Full name *</label>
+        <input
+          id="fullName"
+          name="fullName"
+          type="text"
+          autocomplete="name"
+          maxlength="80"
+          placeholder="Enter your full name"
+          required
+        />
+
+        <label for="phone">Mobile number *</label>
+        <input
+          id="phone"
+          name="phone"
+          type="tel"
+          inputmode="numeric"
+          autocomplete="tel"
+          pattern="03[0-9]{9}"
+          maxlength="11"
+          placeholder="03XXXXXXXXX"
+          required
+        />
+
+        <label for="email">Email address (optional)</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          maxlength="120"
+          placeholder="name@example.com"
+        />
+
+        <label for="purpose">Payment purpose *</label>
+        <textarea
+          id="purpose"
+          name="purpose"
+          rows="3"
+          maxlength="250"
+          placeholder="Clearly explain why you are collecting Rs. 1"
+          required
+        ></textarea>
+
+        <div class="amount">
+          <div>
+            <b>Amount payable</b>
+            <div class="muted">Fixed amount</div>
+          </div>
+          <strong>Rs. 1</strong>
+        </div>
+
+        <div class="check">
+          <input id="consent" name="consent" type="checkbox" required />
+          <label for="consent"
+            >I have read the payment purpose above and agree to pay Rs. 1.
+            *</label
+          >
+        </div>
+
+        <button id="submitButton" type="submit">Continue (Demo Only)</button>
+        <div id="message" role="status" aria-live="polite"></div>
+      </form>
+
+      <div class="notice" id="paymentNotice">
+        <p class="notice-text" id="noticeText">
+          <b>Important:</b> This is only a frontend demonstration. It does not
+          charge money, contact Easypaisa, or save/send your information. Real
+          payments require an approved merchant/payment-gateway setup and secure
+          server-side verification. Never enter your Easypaisa PIN, password, or
+          OTP on this form.
+        </p>
+        <button
+          class="notice-toggle"
+          id="noticeToggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="noticeText"
+        >
+          More
+        </button>
+      </div>
+      <footer>
+        Payment amount: Rs. 1 PKR · Easypaisa integration not connected
+      </footer>
+    </main>
+  </body>
+
+  <script src="./index.js"></script>
+</html>
